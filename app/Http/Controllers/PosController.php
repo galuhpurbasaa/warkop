@@ -278,4 +278,11 @@ class PosController extends Controller
         $transactions = $query->paginate(10)->withQueryString();
         return view('transactions.history', compact('transactions'));
     }
+
+    public function show($id)
+    {
+    $transaction = Transaction::with(['user', 'details', 'payments'])->findOrFail($id);
+
+    return view('transactions.show', compact('transaction'));
+    }
 }

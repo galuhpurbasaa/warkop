@@ -9,7 +9,7 @@ use App\Http\Controllers\WarkopUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth/login');
 });
 
 // Semua fitur internal aplikasi wajib login (auth)
@@ -39,6 +39,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Manajemen Menu
     Route::resource('products', ProductController::class)->except(['show']);
+
+    Route::get('/riwayat-transaksi/{id}', [PosController::class, 'show'])->name('transactions.show');
 });
 
 // Hak akses khusus Admin (Kelola Pengguna)

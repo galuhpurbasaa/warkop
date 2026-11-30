@@ -7,10 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Menjaga route lama Warkop Io walaupun route tersebut belum memakai middleware role.
- * Daftar path mengikuti halaman yang ada pada project Warkop Io saat paket dibuat.
- */
+
 class WarkopRoleAccess
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
@@ -44,13 +41,13 @@ class WarkopRoleAccess
         }
 
         $adminOnly = $request->is(
-            'dashboard', 'products', 'products/*',
+            'products', 'products/*',
             'laporan', 'laporan/*',
             'pengguna', 'pengguna/*'
         );
 
         $cashierAllowed = $request->is(
-            'pos', 'kasir', 'kasir/*', 'riwayat-transaksi'
+            'dashboard', 'pos', 'pos/*', 'kasir', 'kasir/*', 'riwayat-transaksi'
         );
 
         if ($adminOnly || $cashierAllowed || count($roles) > 0) {
@@ -69,11 +66,6 @@ class WarkopRoleAccess
             }
 
             if ($adminOnly && ! $user->isAdmin()) {
-                // Setelah login, akun kasir diarahkan ke halaman POS.
-                if ($request->is('dashboard')) {
-                    return redirect()->route('pos.index');
-                }
-
                 abort(403, 'Halaman ini khusus Admin.');
             }
         }
