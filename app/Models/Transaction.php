@@ -25,4 +25,9 @@ class Transaction extends Model
     {
         return $this->hasMany(TransactionDetail::class);
     }
+
+    public function payments()
+    {
+        return $this->hasMany(TransactionPayment::class);
+    }
 }

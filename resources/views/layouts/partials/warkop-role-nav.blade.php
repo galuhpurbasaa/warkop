@@ -16,7 +16,7 @@
     @if (Route::has('reports.index'))
         <a href="{{ route('reports.index') }}" class="{{ $navBase }} {{ request()->routeIs('reports.*') ? $navActive : $navIdle }}">Laporan Penjualan</a>
     @endif
-    <a href="{{ route('users.index') }}" class="{{ $navBase }} {{ request()->routeIs('users.*') ? $navActive : $navIdle }}">Pengguna</a>
+      <a href="{{ route('users.index') }}" class="{{ $navBase }} {{ request()->routeIs('users.*') ? $navActive : $navIdle }}">Pengguna</a>
 @endif
 
-<a href="{{ route('profile.edit') }}" class="{{ $navBase }} {{ request()->routeIs('profile.*') ? $navActive : $navIdle }}">Profil Saya</a>
+<!-- <a href="{{ route('profile.edit') }}" class="{{ $navBase }} {{ request()->routeIs('profile.*') ? $navActive : $navIdle }}">Profil Saya</a>

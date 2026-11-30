@@ -58,6 +58,7 @@
             <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
+                        
                         <thead>
                             <tr class="bg-gray-50 text-xs font-bold text-gray-500 uppercase border-b border-gray-200">
                                 <th class="p-4">No. Transaksi</th>
@@ -184,7 +185,17 @@
                                 <span x-text="'Rp ' + new Intl.NumberFormat('id-ID').format(selectedTransaction.change_amount)"></span>
                             </div>
                         </div>
-
+                        <template x-if="selectedTransaction.payments && selectedTransaction.payments.length > 0">
+    <div class="pt-2 mt-2 border-t border-dotted border-gray-300 space-y-1">
+        <p class="font-bold text-[10px] text-gray-500 uppercase">Rincian Split Bill:</p>
+        <template x-for="pay in selectedTransaction.payments" :key="pay.id">
+            <div class="flex justify-between text-gray-700">
+                <span><span x-text="pay.payer_name"></span> (<span class="uppercase" x-text="pay.payment_method"></span>)</span>
+                <span x-text="'Rp ' + new Intl.NumberFormat('id-ID').format(pay.amount)"></span>
+            </div>
+        </template>
+    </div>
+</template>
                         <div class="mt-5 flex gap-2">
                             <button type="button" @click="window.print()" class="w-full py-2 bg-[#714f36] text-white font-bold rounded-lg hover:bg-[#5a3e2b] transition text-center">
                                 Cetak
@@ -196,3 +207,12 @@
         </div>
     </div>
 </x-app-layout>
+@if($trx->payment_method === 'tunai')
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Tunai</span>
+@elseif($trx->payment_method === 'transfer')
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Transfer</span>
+@elseif($trx->payment_method === 'split')
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Split Bill</span>
+@else
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">QRIS / Midtrans</span>
+@endif
